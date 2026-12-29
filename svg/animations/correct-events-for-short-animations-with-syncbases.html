@@ -18,7 +18,7 @@
     <animate attributeName="opacity" from="1" to="1" begin="first.end+10ms" dur="10ms" fill="freeze"
       id="last" onend="onend_filling()"/>
     <animate attributeName="opacity" from="1" to="0" begin="last.end+1ms" dur="10ms" fill="freeze"
-      onbegin="onend_clearing()"/>
+      onend="onend_clearing()"/>
     <rect x="50" y="0" width="50" height="50" fill="#AA0"/>
   </g>
 </svg>
@@ -28,9 +28,6 @@
 
   async_test(t => {
     let svg = document.querySelector("svg");
-    // Deliberate no a
-    let b = document.querySelector("#b");
-    let passed = false;
     let triggers = 0;
     let filling_steps = 0;
     let runs = 3; // Issue 379751 broke after 2 cycles, hence this is a 3.
@@ -44,8 +41,7 @@
       triggers++;
       if (triggers != runs) return;
       svg.pauseAnimations();
-      // We don't check the first element, since it might have started fading in
-      assert_not_equals(window.getComputedStyle(b, null).opacity, "1");
+      assert_equals(filling_steps, runs);
       t.done();
     });
   });
